@@ -1,0 +1,1446 @@
+/* ==========================================================================
+   Concept 03 — Nocturne
+   Dark, cinematic, golden. Fraunces + Manrope. CSS-only motion.
+   ========================================================================== */
+
+.root {
+  --n-bg: #090b0a;
+  --n-surface: #111512;
+  --n-cream: #f4f0e6;
+  --n-soft: #d9d3c6;
+  --n-mute: #b3ac9e;
+  --n-gold: #e2bd7c;
+  --n-line: rgba(244, 240, 230, 0.14);
+  --n-line-soft: rgba(244, 240, 230, 0.08);
+  --n-pad: clamp(1.15rem, 3.4vw, 2.75rem);
+  --n-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow-x: clip;
+  background: var(--n-bg);
+  color: var(--n-cream);
+  font-family: var(--font-manrope), "Avenir Next", "Segoe UI", system-ui,
+    sans-serif;
+  font-weight: 450;
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+.root :where(h1, h2, h3) {
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-weight: 350;
+  letter-spacing: -0.022em;
+  line-height: 1;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--n-gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: calc(1280px + 2 * var(--n-pad));
+  margin-inline: auto;
+  padding-inline: var(--n-pad);
+}
+
+/* -------------------------------- buttons --------------------------------- */
+
+.btnGold,
+.btnGhost,
+.btnDark,
+.btnDarkOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.2rem;
+  padding: 0.85rem 1.55rem 0.85rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-manrope), "Avenir Next", "Segoe UI", system-ui,
+    sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s var(--n-ease);
+}
+
+.btnGold svg,
+.btnGhost svg,
+.btnDark svg,
+.btnDarkOutline svg {
+  flex: none;
+  width: 0.82rem;
+  height: 0.82rem;
+  transition: transform 0.35s var(--n-ease);
+}
+
+.btnGold:hover svg,
+.btnGhost:hover svg,
+.btnDark:hover svg,
+.btnDarkOutline:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btnGold {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ecd09a, #e2bd7c);
+  color: #14110f;
+  box-shadow: 0 18px 40px -22px rgba(226, 189, 124, 0.55);
+}
+
+.btnGold:hover {
+  background: var(--n-cream);
+  box-shadow: 0 22px 46px -20px rgba(244, 240, 230, 0.45);
+  transform: translateY(-2px);
+}
+
+.btnGhost {
+  border-color: rgba(244, 240, 230, 0.28);
+  background: transparent;
+  color: var(--n-cream);
+}
+
+.btnGhost:hover {
+  border-color: var(--n-gold);
+  background: rgba(226, 189, 124, 0.07);
+  color: var(--n-gold);
+  transform: translateY(-2px);
+}
+
+.btnDark {
+  border-color: #14110f;
+  background: #14110f;
+  color: #efd29b;
+}
+
+.btnDark:hover {
+  border-color: #2e1f11;
+  background: #2e1f11;
+  color: var(--n-cream);
+  transform: translateY(-2px);
+}
+
+.btnDarkOutline {
+  border-color: rgba(20, 17, 15, 0.55);
+  background: transparent;
+  color: #14110f;
+}
+
+.btnDarkOutline:hover {
+  border-color: #14110f;
+  background: #14110f;
+  color: #efd29b;
+  transform: translateY(-2px);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.3rem;
+  color: var(--n-gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition:
+    color 0.35s ease,
+    background-size 0.45s var(--n-ease),
+    gap 0.35s var(--n-ease);
+}
+
+.textLink svg {
+  flex: none;
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.textLink:hover {
+  gap: 0.75rem;
+  color: var(--n-cream);
+  background-size: 0% 1px;
+}
+
+/* ---------------------------------- hero ---------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - 3.5rem);
+  overflow: clip;
+  padding-block: clamp(0.85rem, 1.7vw, 1.35rem) clamp(1.25rem, 2.6vw, 2.25rem);
+  background: var(--n-bg);
+}
+
+.hero > .wrap {
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.glowA {
+  position: absolute;
+  top: -24rem;
+  left: 50%;
+  width: min(76rem, 150vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 189, 124, 0.24) 0%,
+    rgba(226, 189, 124, 0.08) 36%,
+    rgba(226, 189, 124, 0) 66%
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.glowB {
+  position: absolute;
+  right: -16rem;
+  bottom: -20rem;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 189, 124, 0.11) 0%,
+    rgba(226, 189, 124, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.moon {
+  position: absolute;
+  top: clamp(6.2rem, 15vh, 9.25rem);
+  right: clamp(1.5rem, 12vw, 13rem);
+  width: clamp(2.5rem, 4.6vw, 4.2rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset -0.85em 0.16em 0 0 var(--n-gold);
+  opacity: 0.9;
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--n-line);
+  animation: fadeIn 1s ease 0.05s both;
+}
+
+.brand {
+  margin-right: auto;
+  color: var(--n-cream);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 430;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand em {
+  color: var(--n-gold);
+  font-style: italic;
+}
+
+.topTag,
+.topMeta {
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.topTag {
+  color: var(--n-gold);
+}
+
+.topMeta {
+  color: var(--n-mute);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: auto;
+  padding-block: clamp(3rem, 8vh, 6rem);
+  text-align: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  color: var(--n-gold);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  animation: riseIn 1s var(--n-ease) 0.1s both;
+}
+
+.kicker::before,
+.kicker::after {
+  content: "";
+  flex: none;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.heroTitle {
+  margin-top: clamp(1.2rem, 2.5vw, 2rem);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(3.1rem, 9.6vw, 9.5rem);
+  font-weight: 300;
+  letter-spacing: -0.036em;
+  line-height: 0.9;
+  animation: riseIn 1.2s var(--n-ease) 0.22s both;
+}
+
+.heroTitle em {
+  color: var(--n-gold);
+  font-style: italic;
+  font-weight: 300;
+  text-shadow: 0 0 70px rgba(226, 189, 124, 0.35);
+}
+
+.heroLead {
+  max-width: 36rem;
+  margin-top: clamp(1.3rem, 2.4vw, 1.9rem);
+  color: var(--n-soft);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.74;
+  animation: riseIn 1.1s var(--n-ease) 0.42s both;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: clamp(1.7rem, 3vw, 2.4rem);
+  animation: riseIn 1.1s var(--n-ease) 0.58s both;
+}
+
+.heroFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1.5rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--n-line);
+  color: var(--n-mute);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  animation: fadeIn 1.1s ease 0.2s both;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--n-cream);
+  transition: color 0.3s ease;
+}
+
+.scrollCue:hover {
+  color: var(--n-gold);
+}
+
+.scrollLine {
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  animation: scrollLine 2.8s var(--n-ease) infinite;
+}
+
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--n-gold);
+}
+
+.availDot {
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(226, 189, 124, 0.16);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scrollLine {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleX(0.35);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* --------------------------------- strip ---------------------------------- */
+
+.strip {
+  border-top: 1px solid var(--n-line);
+  border-bottom: 1px solid var(--n-line);
+  background: #0c0f0d;
+}
+
+.stripList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.85rem;
+}
+
+.stripList li {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: clamp(0.85rem, 2.2vw, 1.9rem);
+  color: var(--n-mute);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.stripList li + li {
+  border-left: 1px solid rgba(226, 189, 124, 0.4);
+}
+
+/* ------------------------------ section chrome ----------------------------- */
+
+.work,
+.statement {
+  padding-block: clamp(4.25rem, 9vw, 8.75rem);
+}
+
+.services {
+  padding-block: clamp(1.5rem, 3.5vw, 3.5rem) clamp(4.25rem, 9vw, 8.75rem);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(2.25rem, 4.6vw, 4rem);
+}
+
+.eyebrow,
+.eyebrowCentered {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--n-gold);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.eyebrowCentered {
+  justify-content: center;
+}
+
+.eyebrowCentered::before,
+.eyebrowCentered::after {
+  content: "";
+  flex: none;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.sectionTitle {
+  margin-top: clamp(0.95rem, 1.8vw, 1.4rem);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.35rem, 5.2vw, 4.9rem);
+  font-weight: 330;
+  letter-spacing: -0.03em;
+  line-height: 0.99;
+}
+
+.sectionTitle em {
+  color: var(--n-gold);
+  font-style: italic;
+  font-weight: 310;
+}
+
+.sectionAside {
+  justify-self: end;
+  max-width: 27rem;
+  padding-bottom: 0.45rem;
+  color: var(--n-mute);
+  font-size: 0.95rem;
+  line-height: 1.78;
+}
+
+/* ------------------------------ selected work ------------------------------ */
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  overflow: hidden;
+  border: 1px solid var(--n-line);
+  border-radius: 20px;
+  background: var(--n-surface);
+  box-shadow: 0 44px 84px -54px rgba(0, 0, 0, 0.9);
+}
+
+.featureMedia {
+  position: relative;
+  display: block;
+  min-height: clamp(21rem, 38vw, 34rem);
+  overflow: hidden;
+  background: #1a1f1b;
+}
+
+.featureImg {
+  object-fit: cover;
+  transition: transform 1.6s var(--n-ease);
+}
+
+.featureMedia:hover .featureImg {
+  transform: scale(1.035);
+}
+
+.featureShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 11, 10, 0) 48%,
+    rgba(9, 11, 10, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.featureBadge {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem 0.44rem;
+  border: 1px solid rgba(244, 240, 230, 0.24);
+  border-radius: 999px;
+  background: rgba(9, 11, 10, 0.56);
+  color: var(--n-cream);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.featureBadge::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--n-gold);
+}
+
+.featureBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: clamp(1.5rem, 3.2vw, 3.25rem);
+}
+
+.featureMeta {
+  color: var(--n-gold);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.featureTitle {
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.3rem, 3.8vw, 3.65rem);
+  font-weight: 330;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.featureTagline {
+  color: var(--n-gold);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.22rem, 1.8vw, 1.58rem);
+  font-style: italic;
+  font-weight: 320;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+
+.featureCopy {
+  color: var(--n-mute);
+  font-size: 0.93rem;
+  line-height: 1.78;
+}
+
+.featureBody .textLink {
+  margin-top: 0.5rem;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.95rem, 1.8vw, 1.5rem);
+  margin-top: clamp(0.95rem, 1.8vw, 1.5rem);
+}
+
+.trio > li {
+  min-width: 0;
+}
+
+.trioCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--n-line);
+  border-radius: 18px;
+  background: var(--n-surface);
+  transition:
+    transform 0.55s var(--n-ease),
+    border-color 0.45s ease,
+    box-shadow 0.55s var(--n-ease);
+}
+
+.trioCard:hover {
+  border-color: rgba(226, 189, 124, 0.42);
+  box-shadow: 0 36px 64px -40px rgba(0, 0, 0, 0.95);
+  transform: translateY(-6px);
+}
+
+.trioMedia {
+  position: relative;
+  aspect-ratio: 4 / 3.15;
+  overflow: hidden;
+  background: #1a1f1b;
+}
+
+.trioImg {
+  object-fit: cover;
+  transition: transform 1.5s var(--n-ease);
+}
+
+.trioCard:hover .trioImg {
+  transform: scale(1.05);
+}
+
+.trioShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 11, 10, 0.3) 0%,
+    rgba(9, 11, 10, 0) 36%,
+    rgba(9, 11, 10, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.trioIndex {
+  position: absolute;
+  top: 0.95rem;
+  left: 1rem;
+  color: var(--n-cream);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+}
+
+.trioIndex::after {
+  content: "";
+  display: block;
+  width: 1.4rem;
+  height: 1px;
+  margin-top: 0.45rem;
+  background: var(--n-gold);
+}
+
+.trioBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1.15rem, 2vw, 1.55rem) clamp(1.15rem, 2vw, 1.65rem)
+    clamp(1.2rem, 2vw, 1.6rem);
+}
+
+.trioMeta {
+  color: var(--n-gold);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.trioTitle {
+  margin-top: 0.55rem;
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-weight: 330;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.trioTagline {
+  margin-top: 0.35rem;
+  margin-bottom: 1.15rem;
+  color: var(--n-soft);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 320;
+  line-height: 1.32;
+}
+
+.trioLink {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--n-line-soft);
+  color: var(--n-mute);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.trioLink svg {
+  flex: none;
+  width: 0.72rem;
+  height: 0.72rem;
+  margin-left: auto;
+  transition: transform 0.35s var(--n-ease);
+}
+
+.trioCard:hover .trioLink {
+  color: var(--n-gold);
+}
+
+.trioCard:hover .trioLink svg {
+  transform: translate(2px, -2px);
+}
+
+.creditsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 2rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--n-line);
+  border-bottom: 1px solid var(--n-line);
+}
+
+.creditsLabel {
+  flex: none;
+  color: var(--n-gold);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.creditsList {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.75rem;
+}
+
+.creditLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--n-cream);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.12rem, 1.5vw, 1.4rem);
+  font-weight: 370;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+.creditLink:hover {
+  color: var(--n-gold);
+}
+
+.creditIndex,
+.creditYear {
+  color: var(--n-mute);
+  font-family: var(--font-manrope), "Avenir Next", "Segoe UI", system-ui,
+    sans-serif;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}
+
+.creditsRow .textLink {
+  margin-left: auto;
+}
+
+/* --------------------------------- studio ---------------------------------- */
+
+.statement {
+  background:
+    radial-gradient(
+      ellipse 60% 46% at 50% 42%,
+      rgba(226, 189, 124, 0.07) 0%,
+      rgba(226, 189, 124, 0) 70%
+    ),
+    var(--n-bg);
+}
+
+.statementInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 56rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.statementTitle {
+  margin-top: clamp(1.05rem, 2.2vw, 1.7rem);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.35rem, 5.5vw, 5.35rem);
+  font-weight: 310;
+  letter-spacing: -0.032em;
+  line-height: 0.99;
+}
+
+.statementTitle em {
+  color: var(--n-gold);
+  font-style: italic;
+  font-weight: 310;
+  text-shadow: 0 0 50px rgba(226, 189, 124, 0.35);
+}
+
+.statementCopy {
+  max-width: 41rem;
+  margin-top: clamp(1.2rem, 2.2vw, 1.7rem);
+  color: var(--n-mute);
+  font-size: clamp(0.97rem, 1.15vw, 1.07rem);
+  line-height: 1.84;
+}
+
+.statementInner .btnGhost {
+  margin-top: clamp(1.45rem, 2.6vw, 2.05rem);
+}
+
+.banner {
+  position: relative;
+  aspect-ratio: 21 / 8.6;
+  margin-top: clamp(2.75rem, 5.5vw, 5rem);
+  overflow: hidden;
+  border: 1px solid var(--n-line);
+  border-radius: 22px;
+  background: #1a1f1b;
+}
+
+.bannerImg {
+  object-fit: cover;
+  filter: saturate(0.92) brightness(0.86);
+}
+
+.bannerShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 11, 10, 0) 38%,
+    rgba(9, 11, 10, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.bannerCaption {
+  position: absolute;
+  right: clamp(1rem, 2.4vw, 2rem);
+  bottom: clamp(1rem, 2.2vw, 1.75rem);
+  left: clamp(1rem, 2.4vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  color: var(--n-cream);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.bannerCaption span:last-child {
+  color: var(--n-gold);
+}
+
+/* ------------------------------- capabilities ------------------------------ */
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+}
+
+.serviceGrid > li {
+  min-width: 0;
+}
+
+.serviceWide {
+  grid-column: span 3;
+}
+
+.serviceNarrow {
+  grid-column: span 2;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: clamp(1.3rem, 2.3vw, 2rem);
+  border: 1px solid var(--n-line);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(244, 240, 230, 0.045),
+      rgba(244, 240, 230, 0.012) 55%
+    ),
+    var(--n-surface);
+  transition:
+    transform 0.5s var(--n-ease),
+    border-color 0.4s ease,
+    box-shadow 0.5s var(--n-ease);
+}
+
+.serviceCard:hover {
+  border-color: rgba(226, 189, 124, 0.48);
+  box-shadow: 0 34px 60px -38px rgba(0, 0, 0, 0.95);
+  transform: translateY(-5px);
+}
+
+.serviceNum {
+  color: var(--n-gold);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+}
+
+.serviceName {
+  margin-top: clamp(1.15rem, 2.2vw, 1.85rem);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+  font-weight: 340;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+.serviceDesc {
+  margin-top: 0.65rem;
+  margin-bottom: 1.25rem;
+  color: var(--n-mute);
+  font-size: 0.89rem;
+  line-height: 1.74;
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+  color: var(--n-gold);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.serviceLink svg {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  transition: transform 0.35s var(--n-ease);
+}
+
+.serviceCard:hover .serviceLink {
+  color: var(--n-cream);
+}
+
+.serviceCard:hover .serviceLink svg {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------- contact --------------------------------- */
+
+.contact {
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.contactPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2.4rem, 6vw, 5.75rem) clamp(1.35rem, 5vw, 5rem)
+    clamp(1.7rem, 4vw, 3.25rem);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #efd6a4 0%, #e2bd7c 48%, #cfa35e 100%);
+  color: #14110f;
+  box-shadow: 0 46px 100px -56px rgba(226, 189, 124, 0.5);
+  text-align: center;
+}
+
+.contactPanel :focus-visible {
+  outline-color: #14110f;
+}
+
+.contactLabel {
+  color: #4a3418;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.contactTitle {
+  max-width: 17ch;
+  margin-top: 1rem;
+  color: #14110f;
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 4.75rem);
+  font-weight: 340;
+  letter-spacing: -0.032em;
+  line-height: 0.99;
+}
+
+.contactTitle em {
+  color: #5c2c12;
+  font-style: italic;
+  font-weight: 330;
+}
+
+.contactText {
+  max-width: 35rem;
+  margin-top: 1.1rem;
+  color: #2a1d10;
+  font-size: clamp(0.95rem, 1.1vw, 1.03rem);
+  line-height: 1.76;
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.55rem, 2.8vw, 2.15rem);
+}
+
+.contactFine {
+  width: 100%;
+  margin-top: clamp(1.55rem, 3vw, 2.25rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(20, 17, 15, 0.24);
+  color: #3a2a17;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* --------------------------------- footer ---------------------------------- */
+
+.footer {
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem) 1.55rem;
+  border-top: 1px solid var(--n-line);
+  background: #070908;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 3.6vw, 3.5rem);
+}
+
+.footerBrand {
+  display: inline-block;
+  color: var(--n-cream);
+  font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 430;
+  letter-spacing: -0.018em;
+  line-height: 1;
+}
+
+.footerBrand em {
+  color: var(--n-gold);
+  font-style: italic;
+}
+
+.footerTagline {
+  max-width: 19rem;
+  margin-top: 0.75rem;
+  color: var(--n-mute);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.footerLabel {
+  color: var(--n-gold);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--n-cream);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+.footerLink svg {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  color: var(--n-gold);
+  transition: transform 0.3s var(--n-ease);
+}
+
+.footerLink:hover {
+  color: var(--n-gold);
+}
+
+.footerLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.footerNote {
+  margin-top: 0.9rem;
+  color: var(--n-mute);
+  font-size: 0.86rem;
+  line-height: 1.74;
+}
+
+.footerNote strong {
+  color: var(--n-soft);
+  font-weight: 650;
+}
+
+.footerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: clamp(2.1rem, 3.8vw, 3.2rem);
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--n-line);
+  color: var(--n-mute);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.footerBottom a {
+  color: var(--n-gold);
+  transition: color 0.3s ease;
+}
+
+.footerBottom a:hover {
+  color: var(--n-cream);
+}
+
+/* -------------------------------- responsive ------------------------------- */
+
+@media (max-width: 1000px) {
+  .sectionHead {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .sectionAside {
+    justify-self: start;
+    padding-bottom: 0;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .featureMedia {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .banner {
+    aspect-ratio: 16 / 8.5;
+  }
+
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .serviceWide,
+  .serviceNarrow {
+    grid-column: auto;
+  }
+
+  .serviceNarrow:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footerGrid > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .trio {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+  }
+
+  .trioMedia {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 720px) {
+  .kicker::before,
+  .kicker::after {
+    display: none;
+  }
+
+  .kicker {
+    letter-spacing: 0.18em;
+  }
+
+  .topMeta {
+    display: none;
+  }
+
+  .stripList li + li {
+    border-left: 0;
+  }
+
+  .stripList li {
+    padding-inline: 0.75rem;
+  }
+
+  .banner {
+    aspect-ratio: 4 / 3;
+  }
+
+  .creditsRow .textLink {
+    margin-left: 0;
+  }
+
+  .contactFine {
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 640px) {
+  .serviceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceNarrow:last-child {
+    grid-column: auto;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .coords {
+    display: none;
+  }
+
+  .heroFoot {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .heroTitle {
+    font-size: clamp(2.85rem, 14.4vw, 4.5rem);
+  }
+
+  .moon {
+    top: 5.5rem;
+    right: 1.4rem;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  .featureBody {
+    padding: 1.35rem 1.2rem 1.6rem;
+  }
+
+  .featureBadge {
+    left: 0.8rem;
+    bottom: 0.8rem;
+  }
+
+  .contactPanel {
+    border-radius: 20px;
+  }
+
+  .contactActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 21rem;
+  }
+
+  .contactActions a {
+    width: 100%;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topBar,
+  .kicker,
+  .heroTitle,
+  .heroLead,
+  .heroActions,
+  .heroFoot,
+  .scrollLine {
+    animation: none;
+  }
+}
